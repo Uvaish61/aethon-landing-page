@@ -2,7 +2,7 @@
 
 import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
-import { Sparkles, Dumbbell, Building2, Calendar } from "lucide-react"
+import { Sparkles, Globe, Building2, Calendar } from "lucide-react"
 
 const activations = [
   {
@@ -12,7 +12,7 @@ const activations = [
     cta: "Book Workshop",
   },
   {
-    icon: Dumbbell,
+    icon: Globe,
     title: "Website Launch",
     description: "Marketing sites and business websites with fast, polished delivery.",
     cta: "Launch Website",
@@ -35,24 +35,15 @@ const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.15,
-    },
+    transition: { staggerChildren: 0.08, delayChildren: 0.15 },
   },
 }
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 30, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      type: "spring",
-      stiffness: 100,
-      damping: 20,
-    },
+  hidden:   { opacity: 0, y: 30, scale: 0.95 },
+  visible:  {
+    opacity: 1, y: 0, scale: 1,
+    transition: { type: "spring", stiffness: 100, damping: 20 },
   },
 }
 
@@ -63,6 +54,7 @@ export function ActivationsSection() {
   return (
     <section id="process" className="relative py-16 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
+        {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -110,6 +102,7 @@ export function ActivationsSection() {
           </motion.p>
         </motion.div>
 
+        {/* Cards */}
         <motion.div
           ref={ref}
           className="grid md:grid-cols-2 lg:grid-cols-4 gap-4"
@@ -117,55 +110,45 @@ export function ActivationsSection() {
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
-          {activations.map((activation, index) => (
+          {activations.map((activation) => (
             <motion.div
               key={activation.title}
               variants={itemVariants}
-              whileHover={{
-                y: -8,
-                scale: 1.02,
-                transition: { type: "spring", stiffness: 400, damping: 17 },
-              }}
-              className="group bg-[#121212] rounded-2xl p-6 cursor-pointer relative overflow-hidden"
+              whileHover={{ y: -6, transition: { type: "spring", stiffness: 400, damping: 17 } }}
+              className="group bg-[#121212] rounded-2xl p-6 cursor-pointer relative overflow-hidden border border-white/5 hover:border-[#AFFF00]/30 transition-colors duration-300"
             >
+              {/* Subtle lime tint on hover (replaces full inversion) */}
+              <div className="absolute inset-0 bg-[#AFFF00]/0 group-hover:bg-[#AFFF00]/6 rounded-2xl transition-colors duration-300 pointer-events-none" />
+
+              {/* Top accent line sweeps in on hover */}
               <motion.div
-                className="absolute inset-0 bg-[#AFFF00]/0 group-hover:bg-[#AFFF00]"
-                transition={{ duration: 0.4 }}
+                className="absolute top-0 left-0 right-0 h-[2px] bg-[#AFFF00] origin-left"
+                initial={{ scaleX: 0 }}
+                whileHover={{ scaleX: 1 }}
+                transition={{ duration: 0.35, ease: [0.25, 0.4, 0.25, 1] }}
               />
 
               <div className="relative z-10">
-                <motion.div
-                  className="w-11 h-11 rounded-xl bg-[#AFFF00] flex items-center justify-center mb-4 group-hover:bg-[#121212] transition-colors duration-300"
-                  whileHover={{ rotate: 10, scale: 1.1 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 17 }}
-                >
-                  <activation.icon className="w-5 h-5 text-[#121212] group-hover:text-[#AFFF00] transition-colors duration-300" />
-                </motion.div>
+                <div className="w-11 h-11 rounded-xl bg-[#AFFF00] flex items-center justify-center mb-4">
+                  <activation.icon className="w-5 h-5 text-[#121212]" />
+                </div>
 
-                <h3 className="text-lg font-black text-white group-hover:text-[#121212] tracking-tight mb-2 transition-colors duration-300">
+                <h3 className="text-lg font-black text-white tracking-tight mb-2">
                   {activation.title}
                 </h3>
-                <p className="text-white/60 group-hover:text-[#121212]/60 font-mono text-xs leading-relaxed mb-4 transition-colors duration-300">
+                <p className="text-white/55 font-mono text-xs leading-relaxed mb-4">
                   {activation.description}
                 </p>
 
                 <motion.button
-                  className="flex items-center gap-2 text-[#AFFF00] group-hover:text-[#121212] font-bold text-xs tracking-wide transition-colors duration-300"
+                  className="flex items-center gap-2 text-[#AFFF00] font-bold text-xs tracking-wide"
                   whileHover={{ x: 4 }}
                   transition={{ type: "spring", stiffness: 400, damping: 17 }}
                 >
                   {activation.cta}
-                  <motion.svg
-                    className="w-3 h-3"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    initial={{ x: 0 }}
-                    whileHover={{ x: 4 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 17 }}
-                  >
+                  <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </motion.svg>
+                  </svg>
                 </motion.button>
               </div>
             </motion.div>
